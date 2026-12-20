@@ -1565,7 +1565,13 @@
 <button type="button" class="btn btn-primary btn-sm" onclick="restoreFromFirebaseRealtimeDb()">⬇️ Restaurar</button>
 
       </div>
-    </div>
+    </div>        </div>
+      </div>
+
+      <div id="syncStatusBar" style="font-size: 12px; font-weight: bold; margin-top: 6px; padding: 4px 8px; border-radius: 6px; background: #e8f5e9; color: #2e7d32; width: 100%; text-align: center;">
+        🟢 Online • Tudo sincronizado
+      </div>
+
   </header>
 
   <main class="container">
@@ -5565,6 +5571,85 @@
     }
 
     initApp();
+
+const FILA_SYNC_KEY = 'ALMOXARIFADO_FILA_SYNC_V1';
+
+function obterFilaOffline() {
+  try {
+    const raw = localStorage.getItem(FILA_SYNC_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function adicionarNaFilaOffline(tipo, payload = {}) {
+  const fila = obterFilaOffline();
+  fila.push({
+    id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+    tipo,
+    payload,
+    criadoEm: new Date().toISOString()
+  });
+  localStorage.setItem(FILA_SYNC_KEY, JSON.stringify(fila));
+  atualizarBarraSync();
+}
+
+function limparFilaOffline() {
+  localStorage.removeItem(FILA_SYNC_KEY);
+  atualizarBarraSync();
+}
+
+function atualizarBarraSync() {
+  const bar = document.getElementById('syncStatusBar');
+  if (!bar) return;
+
+  const pendentes = obterFilaOffline().length;
+  const online = navigator.onLine;
+
+  if (!online && pendentes > 0) {
+    bar.style.background = '#ffebee';
+    bar.style.color = '#c62828';
+    bar.textContent = `🔴 Offline • ${pendentes} alteração(ões) na fila`;
+  } else if (!online) {
+    bar.style.background = '#fff3e0';
+    bar.style.color = '#ef6c00';
+    bar.textContent = '🟠 Sem internet • Alterações ficam salvas localmente';
+  } else if (pendentes > 0) {
+    bar.style.background = '#fffde7';
+    bar.style.color = '#f57f17';
+    bar.textContent = `🟡 Online • ${pendentes} pendência(s) aguardando backup`;
+  } else {
+    bar.style.background = '#e8f5e9';
+    bar.style.color = '#2e7d32';
+    bar.textContent = '🟢 Online • Tudo sincronizado';
+  }
+}
+
+async function tentarSincronizarFilaOffline() {
+  const pendentes = obterFilaOffline().length;
+  atualizarBarraSync();
+  if (!navigator.onLine || pendentes === 0) return;
+
+  if (typeof backupToFirebaseRealtimeDb === 'function') {
+    await backupToFirebaseRealtimeDb(true);
+  }
+}
+
+window.addEventListener('online', () => {
+  tentarSincronizarFilaOffline();
+});
+
+window.addEventListener('offline', () => {
+  atualizarBarraSync();
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  atualizarBarraSync();
+});
+
+
   </script>
 </body>
 </html>
