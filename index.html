@@ -5645,14 +5645,49 @@ window.addEventListener('offline', () => {
   atualizarBarraSync();
 });
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   atualizarBarraSync();
+  if (typeof loadAllPhotosFromIndexedDb === 'function') {
+    await loadAllPhotosFromIndexedDb();
+  }
+  if (typeof render === 'function') {
+    render();
+  }
 });
 
+function pedirConfirmacaoModal({ titulo, mensagem, textoOk = 'Confirmar', corOk = '#16a34a' }) {
+  return new Promise((resolve) => {
+    const modal = document.getElementById('confirmActionModal');
+    const elTitle = document.getElementById('confirmActionTitle');
+    const elMsg = document.getElementById('confirmActionMessage');
+    const btnOk = document.getElementById('confirmActionOk');
+    const btnCancel = document.getElementById('confirmActionCancel');
+
+    if (!modal || !elTitle || !elMsg || !btnOk || !btnCancel) {
+      resolve(confirm(mensagem));
+      return;
+    }
+
+    elTitle.textContent = titulo;
+    elMsg.textContent = mensagem;
+    btnOk.textContent = textoOk;
+    btnOk.style.background = corOk;
+    modal.style.display = 'flex';
+
+    const fechar = (resposta) => {
+      modal.style.display = 'none';
+      btnOk.onclick = null;
+      btnCancel.onclick = null;
+      resolve(resposta);
+    };
+
+    btnCancel.onclick = () => fechar(false);
+    btnOk.onclick = () => fechar(true);
+  });
+}
 
   </script>
-</body>
-</html>
+<div id="confirmActionModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;align-items:center;justify-content:center;padding:16px;"><div style="background:#fff;color:#111;max-width:420px;width:100%;border-radius:12px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.35);"><h3 id="confirmActionTitle" style="margin:0 0 8px 0;font-size:18px;">Confirmar ação</h3><p id="confirmActionMessage" style="margin:0 0 16px 0;font-size:14px;line-height:1.45;"></p><div style="display:flex;gap:10px;justify-content:flex-end;"><button id="confirmActionCancel" type="button" style="padding:10px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#111;">Cancelar</button><button id="confirmActionOk" type="button" style="padding:10px 14px;border-radius:8px;border:0;background:#16a34a;color:#fff;font-weight:600;">Confirmar</button></div></div></div>
 
 
 
@@ -5803,6 +5838,15 @@ async function backupToFirebaseRealtimeDb(includePhotos = null) {
     const errText = await res.text().catch(() => '');
     throw new Error(`HTTP ${res.status}: ${errText || 'Falha ao enviar backup'}`);
   }
+  
+  const okBackup = await pedirConfirmacaoModal({
+    titulo: 'Enviar backup para a nuvem',
+    mensagem: 'Isso vai sobrescrever o backup atual no Firebase Realtime DB com os dados locais. Deseja continuar?',
+    textoOk: 'Enviar backup',
+    corOk: '#16a34a'
+  });
+  if (!okBackup) return false;
+
   systemMeta.lastUpdated = new Date().toLocaleDateString('pt-BR');
   await saveAll();
   showToast('BACKUP ENVIADO PARA O FIREBASE COM SUCESSO!');
@@ -5815,7 +5859,15 @@ async function restoreFromFirebaseRealtimeDb() {
     showToast('CONFIGURE A URL DO FIREBASE REALTIME DATABASE PRIMEIRO.');
     openFirebaseBackupModal();
     return false;
-  }
+  } 
+  const okRestore = await pedirConfirmacaoModal({
+    titulo: 'Restaurar backup da nuvem',
+    mensagem: 'Isso vai substituir os dados locais atuais pelos dados salvos no Firebase Realtime DB. Deseja continuar?',
+    textoOk: 'Restaurar',
+    corOk: '#d97706'
+  });
+  if (!okRestore) return false;
+
   const res = await fetch(buildFirebaseEndpoint(cfg), { method: 'GET' });
   if (!res.ok) {
     const errText = await res.text().catch(() => '');
