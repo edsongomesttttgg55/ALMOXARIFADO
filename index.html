@@ -2281,10 +2281,22 @@
     }
 
     async function cleanupOrphanedPhotosFromIdb(silent = false) {
-      const activeRefs = collectReferencedPhotoRefs();
+      
+      const activeRefs = collectReferencedPhotoRefs(); if (!activeRefs || activeRefs.size === 0) return 0;
+
+const hasVariant = (ref) => {
+  const clean = String(ref || '').trim();
+  if (!clean) return false;
+  if (activeRefs.has(clean)) return true;
+  const alt = clean.toLowerCase().endsWith('_jpg')
+    ? clean.slice(0, -4)
+    : `${clean}_jpg`;
+  return activeRefs.has(alt);
+};
+
 
       Array.from(photoMemoryCache.keys()).forEach((ref) => {
-        if (!activeRefs.has(ref)) {
+        if (!hasVariant(ref)) {
           photoMemoryCache.delete(ref);
         }
       });
@@ -2303,7 +2315,7 @@
             const keys = e.target.result || [];
             keys.forEach((key) => {
               const cleanKey = String(key || '').trim();
-              if (cleanKey && !activeRefs.has(cleanKey)) {
+              if (cleanKey && !hasVariant(cleanKey)) {
                 store.delete(key);
                 removedCount++;
               }
