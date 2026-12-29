@@ -127,6 +127,9 @@
     .btn-sm { padding: 7px 11px; font-size: 0.8rem; min-height: 36px; }
     .btn-primary { background: var(--primary); color: #fff; border-color: #1e40af; }
     .btn-primary:hover { background: var(--primary-hover); }
+    .btn-nova-saida { background: #6d28d9; color: #fff; border-color: #4c1d95; }
+.btn-nova-saida:hover { background: #5b21b6; }
+
     .btn-success { background: var(--success); color: #fff; border-color: #14532d; }
     .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: #dc2626; }
     .btn-danger:hover { background: #dc2626; color: #fff; }
@@ -394,7 +397,7 @@
       min-width: 0;
     }
 
-    .search-input, .filter-select, input[type="text"], input[type="number"], input[type="tel"], input[type="file"], input[type="email"], input[type="password"], select {
+    .search-input, .filter-select, input[type="text"], input[type="number"], input[type="tel"], input[type="file"], input[type="email"], input[type="password"], input[type="url"], select {
       padding: 9px 11px;
       border: 2px solid var(--border);
       border-radius: 8px;
@@ -1410,83 +1413,37 @@
     @media (min-width: 640px) {
       .toolbar-left, .toolbar-right { width: auto; }
       .search-wrapper { flex: 0 1 250px; }
-    } 
-    .modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.55);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 2000;
-  padding: 16px;
-}
-.modal-backdrop.open {
-  display: flex;
-}
-.modal-box {
-  width: 100%;
-  max-width: 480px;
-  background: #fff;
-  border-radius: 12px;
-  border: 2px solid #cbd5e1;
-  padding: 18px;
-}
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-bottom: 12px;
-}
-.field label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #475569;
-}
-.field input {
-  padding: 9px 10px;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 0.92rem;
-}
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.55);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 2000;
-  padding: 16px;
-}
+    }
 
-.modal-backdrop.open {
-  display: flex;
-}
-
-.modal-box {
-  /* conferências do teu ficheiro original, se houver regras intermédias */
-}
-
-.field {
-  flex-direction: column;
-  gap: 4px;
-  margin-bottom: 12px;
-}
-
-.field label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #475569;
-}
-
-.field input {
-  padding: 9px 10px;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 0.92rem;
-}
-
+    #firebaseBackupModal.modal-backdrop {
+      z-index: 2000;
+      padding: 16px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      padding: 18px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    .field input {
+      padding: 9px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
   </style>
 </head>
 <body>
@@ -1560,18 +1517,16 @@
 
       <div class="header-actions">
         <button class="btn btn-primary" id="btnHeaderNewMaterial" onclick="openCatalogModal()">➕ Novo Material</button>
-        <button class="btn btn-purple" id="btnHeaderNewDist" onclick="openDistModal()">🏢 + Distribuidora</button><button type="button" class="btn btn-light btn-sm" onclick="openFirebaseBackupModal()">☁️ Firebase Backup</button>
-<button type="button" class="btn btn-success btn-sm" onclick="backupToFirebaseRealtimeDb(true)">⬆️ Enviar Backup</button>
-<button type="button" class="btn btn-primary btn-sm" onclick="restoreFromFirebaseRealtimeDb()">⬇️ Restaurar</button>
-
+        <button class="btn btn-purple" id="btnHeaderNewDist" onclick="openDistModal()">🏢 + Distribuidora</button>
+        <button type="button" class="btn btn-light btn-sm" onclick="openFirebaseBackupModal()">☁️ Firebase Backup</button>
+        <button type="button" class="btn btn-success btn-sm" onclick="backupToFirebaseRealtimeDb(true)">⬆️ Enviar Backup</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="restoreFromFirebaseRealtimeDb()">⬇️ Restaurar</button>
       </div>
-    </div>        </div>
-      </div>
+    </div>
 
-      <div id="syncStatusBar" style="font-size: 12px; font-weight: bold; margin-top: 6px; padding: 4px 8px; border-radius: 6px; background: #e8f5e9; color: #2e7d32; width: 100%; text-align: center;">
-        🟢 Online • Tudo sincronizado
-      </div>
-
+    <div id="syncStatusBar" style="font-size: 12px; font-weight: bold; margin-top: 6px; padding: 4px 8px; border-radius: 6px; background: #e8f5e9; color: #2e7d32; width: 100%; text-align: center;">
+      🟢 Online • Tudo sincronizado
+    </div>
   </header>
 
   <main class="container">
@@ -1586,15 +1541,15 @@
         <div class="stat-value" id="count-pedido">0</div>
         <div class="stat-money" id="money-pedido">R$ 0,00</div>
       </div>
-      <div class="stat-card pagamento" onclick="switchTab('pagamento')">
-        <div class="stat-label">3. Pagamentos</div>
-        <div class="stat-value" id="count-pagamento">0</div>
-        <div class="stat-money" id="money-pagamento" style="color: var(--success);">R$ 0,00</div>
-      </div>
       <div class="stat-card vir" onclick="switchTab('vir')">
-        <div class="stat-label">4. Itens Confirmados</div>
+        <div class="stat-label">3. Itens Confirmados</div>
         <div class="stat-value" id="count-vir">0</div>
         <div class="stat-money" id="money-vir">R$ 0,00</div>
+      </div>
+      <div class="stat-card pagamento" onclick="switchTab('pagamento')">
+        <div class="stat-label">4. Pagamentos</div>
+        <div class="stat-value" id="count-pagamento">0</div>
+        <div class="stat-money" id="money-pagamento" style="color: var(--success);">R$ 0,00</div>
       </div>
       <div class="stat-card relatorio" onclick="switchTab('relatorios')">
         <div class="stat-label">5. Relatórios</div>
@@ -2281,19 +2236,18 @@
     }
 
     async function cleanupOrphanedPhotosFromIdb(silent = false) {
-      
-      const activeRefs = collectReferencedPhotoRefs(); if (!activeRefs || activeRefs.size === 0) return 0;
+      const activeRefs = collectReferencedPhotoRefs();
+      if (!activeRefs || activeRefs.size === 0) return 0;
 
-const hasVariant = (ref) => {
-  const clean = String(ref || '').trim();
-  if (!clean) return false;
-  if (activeRefs.has(clean)) return true;
-  const alt = clean.toLowerCase().endsWith('_jpg')
-    ? clean.slice(0, -4)
-    : `${clean}_jpg`;
-  return activeRefs.has(alt);
-};
-
+      const hasVariant = (ref) => {
+        const clean = String(ref || '').trim();
+        if (!clean) return false;
+        if (activeRefs.has(clean)) return true;
+        const alt = clean.toLowerCase().endsWith('_jpg')
+          ? clean.slice(0, -4)
+          : `${clean}_jpg`;
+        return activeRefs.has(alt);
+      };
 
       Array.from(photoMemoryCache.keys()).forEach((ref) => {
         if (!hasVariant(ref)) {
@@ -4058,13 +4012,7 @@ const hasVariant = (ref) => {
         };
       });
 
-      const alreadyReleasedMatches = findAlreadyReleasedMaterialMatches(finalizedItems, editId);
-      if (alreadyReleasedMatches.length > 0) {
-        openAlreadyReleasedModal(alreadyReleasedMatches, () => {
-          proceedWithStockAndCommit(editId, person, finalizedItems, nowStr);
-        });
-        return;
-      }
+     
 
       proceedWithStockAndCommit(editId, person, finalizedItems, nowStr);
     }
@@ -4241,6 +4189,7 @@ const hasVariant = (ref) => {
             image: '',
             imageRef: offer.imageRef || '',
             status: 'pedido',
+            stockAdded: false,
             date: new Date().toISOString(),
             updatedAt: new Date().toLocaleDateString('pt-BR')
           });
@@ -4397,6 +4346,8 @@ const hasVariant = (ref) => {
       );
     }
 
+    // Fluxo: pedido -> vir (CONF.) -> pagamento (PAGAR) -> historico
+    // Entrada no estoque ocorre apenas na confirmação final do pagamento (historico)
     async function moveOrder(id, nextStatus) {
       const item = orders.find(o => o.id === id);
       if (!item) return;
@@ -4404,41 +4355,36 @@ const hasVariant = (ref) => {
       const targetDist = item.distributor;
       const currentStatus = item.status;
 
-      if (currentStatus === 'pagamento' && nextStatus === 'vir') {
-        orders.forEach(o => {
-          if (o.status === 'pagamento' && o.distributor === targetDist) {
-            catalog.forEach(c => {
-              if (c.name.toLowerCase() === o.name.toLowerCase() && c.distributor.toLowerCase() === o.distributor.toLowerCase()) {
-                c.currentStock = (parseFloat(c.currentStock) || 0) + (parseFloat(o.qty) || 0);
-              }
-            });
-            o.status = nextStatus;
-            o.updatedAt = new Date().toLocaleDateString('pt-BR');
-          }
-        });
-        showToast(`ITENS DE ${targetDist} ENVIADOS PARA ITENS CONFIRMADOS!`);
-      } else {
-        orders.forEach(o => {
-          if (o.status === currentStatus && o.distributor === targetDist) {
-            o.status = nextStatus;
+      orders.forEach(o => {
+        if (o.status === currentStatus && o.distributor === targetDist) {
+          o.status = nextStatus;
 
-            if (nextStatus === 'vir' || nextStatus === 'historico') {
+          if (nextStatus === 'historico') {
+            if (!o.stockAdded) {
               catalog.forEach(c => {
-                if (c.name.toLowerCase() === o.name.toLowerCase() && c.distributor.toLowerCase() === o.distributor.toLowerCase()) {
+                if (
+                  c.name.toLowerCase() === o.name.toLowerCase() &&
+                  c.distributor.toLowerCase() === o.distributor.toLowerCase()
+                ) {
                   c.currentStock = (parseFloat(c.currentStock) || 0) + (parseFloat(o.qty) || 0);
                 }
               });
+              o.stockAdded = true;
             }
-
-            if (nextStatus === 'historico' && !o.datePaid) o.datePaid = new Date().toISOString();
-            o.updatedAt = new Date().toLocaleDateString('pt-BR');
+            if (!o.datePaid) {
+              o.datePaid = new Date().toISOString();
+            }
           }
-        });
-        showToast(
-          nextStatus === 'vir'
-            ? `ITENS DE ${targetDist} ENVIADOS PARA CONFIRMADOS E ESTOQUE ATUALIZADO!`
-            : `ITENS MOVIDOS E ESTOQUE ATUALIZADO AUTOMATICAMENTE!`
-        );
+          o.updatedAt = new Date().toLocaleDateString('pt-BR');
+        }
+      });
+
+      if (nextStatus === 'vir') {
+        showToast(`ITENS DE ${targetDist} ENVIADOS PARA CONFIRMAR (ESTOQUE SERÁ ATUALIZADO NO PAGAMENTO).`);
+      } else if (nextStatus === 'pagamento') {
+        showToast(`ITENS DE ${targetDist} ENVIADOS PARA PAGAMENTO!`);
+      } else if (nextStatus === 'historico') {
+        showToast(`PAGAMENTO DE ${targetDist} CONFIRMADO E ESTOQUE ATUALIZADO!`);
       }
 
       await persistOnly();
@@ -4786,7 +4732,7 @@ const hasVariant = (ref) => {
     }
 
     function formatSingleDistributorMessage(dist, items) {
-      const header = `🏢 *${String(dist || 'GERAL').trim().toUpperCase()}*`;
+      const header = ` *${String(dist || 'GERAL').trim().toUpperCase()}*`;
       const itemsLines = items.map((item, idx) => {
         const matName = String(item.name || '').trim().toUpperCase();
         return `${idx + 1}. *${matName}*\n    Qtd: *${item.qty}*`;
@@ -5154,7 +5100,7 @@ const hasVariant = (ref) => {
         totalBanner.textContent = `SAÍDAS PENDENTES: ${outputRecords.length} • ANOTADOS: ${notedOutputRecords.length}`;
         const selectedCount = selectedOutputIds.size;
         extraActions.innerHTML = `
-          <button class="btn btn-primary btn-sm" onclick="openOutputModal()">➕ Nova Saída</button>
+          <button class="btn btn-nova-saida btn-sm" onclick="openOutputModal()">➕ Nova Saída</button>
           <button class="btn btn-success btn-sm" onclick="moveSelectedOutputsToNoted()">📓 ENVIAR MARCADOS P/ ANOTADOS (${selectedCount})</button>
           <button class="btn btn-danger btn-sm" onclick="clearAllOutputs()">🗑️ APAGAR TODAS</button>
         `;
@@ -5517,19 +5463,19 @@ const hasVariant = (ref) => {
           actionButtons = `
             ${sentBadge}
             <button class="btn btn-edit btn-sm" onclick="openEditOrderModal('${escapeJsSingle(item.id)}')">✏️ QTD</button>
+            <button class="btn btn-primary btn-sm" onclick="moveOrder('${escapeJsSingle(item.id)}', 'vir')">🚚 ENVIAR P/ CONFIRMAR</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteOrder('${escapeJsSingle(item.id)}')">🗑️</button>
+          `;
+        } else if (currentTab === 'vir') {
+          actionButtons = `
+            <button class="btn btn-edit btn-sm" onclick="openEditOrderModal('${escapeJsSingle(item.id)}')">✏️ EDITAR</button>
             <button class="btn btn-success btn-sm" onclick="moveOrder('${escapeJsSingle(item.id)}', 'pagamento')">💰 ENVIAR P/ PAGAMENTO</button>
             <button class="btn btn-danger btn-sm" onclick="deleteOrder('${escapeJsSingle(item.id)}')">🗑️</button>
           `;
         } else if (currentTab === 'pagamento') {
           actionButtons = `
             <button class="btn btn-edit btn-sm" onclick="openEditOrderModal('${escapeJsSingle(item.id)}')">✏️ EDITAR</button>
-            <button class="btn btn-primary btn-sm" onclick="moveOrder('${escapeJsSingle(item.id)}', 'vir')">✅ CONFIRMAR PAGAMENTO</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteOrder('${escapeJsSingle(item.id)}')">🗑️</button>
-          `;
-        } else if (currentTab === 'vir') {
-          actionButtons = `
-            <button class="btn btn-edit btn-sm" onclick="openEditOrderModal('${escapeJsSingle(item.id)}')">✏️ EDITAR</button>
-            <button class="btn btn-success btn-sm" onclick="moveOrder('${escapeJsSingle(item.id)}', 'historico')">📦 RECEBER NO ESTOQUE</button>
+            <button class="btn btn-success btn-sm" onclick="moveOrder('${escapeJsSingle(item.id)}', 'historico')">✅ CONFIRMAR PAGAMENTO</button>
             <button class="btn btn-danger btn-sm" onclick="deleteOrder('${escapeJsSingle(item.id)}')">🗑️</button>
           `;
         } else if (currentTab === 'historico') {
@@ -5584,371 +5530,384 @@ const hasVariant = (ref) => {
 
     initApp();
 
-const FILA_SYNC_KEY = 'ALMOXARIFADO_FILA_SYNC_V1';
+    const FILA_SYNC_KEY = 'ALMOXARIFADO_FILA_SYNC_V1';
 
-function obterFilaOffline() {
-  try {
-    const raw = localStorage.getItem(FILA_SYNC_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function adicionarNaFilaOffline(tipo, payload = {}) {
-  const fila = obterFilaOffline();
-  fila.push({
-    id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-    tipo,
-    payload,
-    criadoEm: new Date().toISOString()
-  });
-  localStorage.setItem(FILA_SYNC_KEY, JSON.stringify(fila));
-  atualizarBarraSync();
-}
-
-function limparFilaOffline() {
-  localStorage.removeItem(FILA_SYNC_KEY);
-  atualizarBarraSync();
-}
-
-function atualizarBarraSync() {
-  const bar = document.getElementById('syncStatusBar');
-  if (!bar) return;
-
-  const pendentes = obterFilaOffline().length;
-  const online = navigator.onLine;
-
-  if (!online && pendentes > 0) {
-    bar.style.background = '#ffebee';
-    bar.style.color = '#c62828';
-    bar.textContent = `🔴 Offline • ${pendentes} alteração(ões) na fila`;
-  } else if (!online) {
-    bar.style.background = '#fff3e0';
-    bar.style.color = '#ef6c00';
-    bar.textContent = '🟠 Sem internet • Alterações ficam salvas localmente';
-  } else if (pendentes > 0) {
-    bar.style.background = '#fffde7';
-    bar.style.color = '#f57f17';
-    bar.textContent = `🟡 Online • ${pendentes} pendência(s) aguardando backup`;
-  } else {
-    bar.style.background = '#e8f5e9';
-    bar.style.color = '#2e7d32';
-    bar.textContent = '🟢 Online • Tudo sincronizado';
-  }
-}
-
-async function tentarSincronizarFilaOffline() {
-  const pendentes = obterFilaOffline().length;
-  atualizarBarraSync();
-  if (!navigator.onLine || pendentes === 0) return;
-
-  if (typeof backupToFirebaseRealtimeDb === 'function') {
-    await backupToFirebaseRealtimeDb(true);
-  }
-}
-
-window.addEventListener('online', () => {
-  tentarSincronizarFilaOffline();
-});
-
-window.addEventListener('offline', () => {
-  atualizarBarraSync();
-});
-
-document.addEventListener('DOMContentLoaded', async () => {
-  atualizarBarraSync();
-  if (typeof loadAllPhotosFromIndexedDb === 'function') {
-    await loadAllPhotosFromIndexedDb();
-  }
-  if (typeof render === 'function') {
-    render();
-  }
-});
-
-function pedirConfirmacaoModal({ titulo, mensagem, textoOk = 'Confirmar', corOk = '#16a34a' }) {
-  return new Promise((resolve) => {
-    const modal = document.getElementById('confirmActionModal');
-    const elTitle = document.getElementById('confirmActionTitle');
-    const elMsg = document.getElementById('confirmActionMessage');
-    const btnOk = document.getElementById('confirmActionOk');
-    const btnCancel = document.getElementById('confirmActionCancel');
-
-    if (!modal || !elTitle || !elMsg || !btnOk || !btnCancel) {
-      resolve(confirm(mensagem));
-      return;
+    function obterFilaOffline() {
+      try {
+        const raw = localStorage.getItem(FILA_SYNC_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
     }
 
-    elTitle.textContent = titulo;
-    elMsg.textContent = mensagem;
-    btnOk.textContent = textoOk;
-    btnOk.style.background = corOk;
-    modal.style.display = 'flex';
+    function adicionarNaFilaOffline(tipo, payload = {}) {
+      const fila = obterFilaOffline();
+      fila.push({
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        tipo,
+        payload,
+        criadoEm: new Date().toISOString()
+      });
+      localStorage.setItem(FILA_SYNC_KEY, JSON.stringify(fila));
+      atualizarBarraSync();
+    }
 
-    const fechar = (resposta) => {
-      modal.style.display = 'none';
-      btnOk.onclick = null;
-      btnCancel.onclick = null;
-      resolve(resposta);
-    };
+    function limparFilaOffline() {
+      localStorage.removeItem(FILA_SYNC_KEY);
+      atualizarBarraSync();
+    }
 
-    btnCancel.onclick = () => fechar(false);
-    btnOk.onclick = () => fechar(true);
-  });
-}
+    function atualizarBarraSync() {
+      const bar = document.getElementById('syncStatusBar');
+      if (!bar) return;
 
+      const pendentes = obterFilaOffline().length;
+      const online = navigator.onLine;
+
+      if (!online && pendentes > 0) {
+        bar.style.background = '#ffebee';
+        bar.style.color = '#c62828';
+        bar.textContent = `🔴 Offline • ${pendentes} alteração(ões) na fila`;
+      } else if (!online) {
+        bar.style.background = '#fff3e0';
+        bar.style.color = '#ef6c00';
+        bar.textContent = '🟠 Sem internet • Alterações ficam salvas localmente';
+      } else if (pendentes > 0) {
+        bar.style.background = '#fffde7';
+        bar.style.color = '#f57f17';
+        bar.textContent = `🟡 Online • ${pendentes} pendência(s) aguardando backup`;
+      } else {
+        bar.style.background = '#e8f5e9';
+        bar.style.color = '#2e7d32';
+        bar.textContent = '🟢 Online • Tudo sincronizado';
+      }
+    }
+
+    async function tentarSincronizarFilaOffline() {
+      const pendentes = obterFilaOffline().length;
+      atualizarBarraSync();
+      if (!navigator.onLine || pendentes === 0) return;
+
+      if (typeof backupToFirebaseRealtimeDb === 'function') {
+        await backupToFirebaseRealtimeDb(true);
+      }
+    }
+
+    window.addEventListener('online', () => {
+      tentarSincronizarFilaOffline();
+    });
+
+    window.addEventListener('offline', () => {
+      atualizarBarraSync();
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      atualizarBarraSync();
+      if (typeof loadAllPhotosFromIndexedDb === 'function') {
+        await loadAllPhotosFromIndexedDb();
+      }
+      if (typeof render === 'function') {
+        render();
+      }
+    });
+
+    function pedirConfirmacaoModal({ titulo, mensagem, textoOk = 'Confirmar', corOk = '#16a34a' }) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('confirmActionModal');
+        const elTitle = document.getElementById('confirmActionTitle');
+        const elMsg = document.getElementById('confirmActionMessage');
+        const btnOk = document.getElementById('confirmActionOk');
+        const btnCancel = document.getElementById('confirmActionCancel');
+
+        if (!modal || !elTitle || !elMsg || !btnOk || !btnCancel) {
+          resolve(confirm(mensagem));
+          return;
+        }
+
+        elTitle.textContent = titulo;
+        elMsg.textContent = mensagem;
+        btnOk.textContent = textoOk;
+        btnOk.style.background = corOk;
+        modal.style.display = 'flex';
+
+        const fechar = (resposta) => {
+          modal.style.display = 'none';
+          btnOk.onclick = null;
+          btnCancel.onclick = null;
+          resolve(resposta);
+        };
+
+        btnCancel.onclick = () => fechar(false);
+        btnOk.onclick = () => fechar(true);
+      });
+    }
   </script>
-<div id="confirmActionModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;align-items:center;justify-content:center;padding:16px;"><div style="background:#fff;color:#111;max-width:420px;width:100%;border-radius:12px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.35);"><h3 id="confirmActionTitle" style="margin:0 0 8px 0;font-size:18px;">Confirmar ação</h3><p id="confirmActionMessage" style="margin:0 0 16px 0;font-size:14px;line-height:1.45;"></p><div style="display:flex;gap:10px;justify-content:flex-end;"><button id="confirmActionCancel" type="button" style="padding:10px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#111;">Cancelar</button><button id="confirmActionOk" type="button" style="padding:10px 14px;border-radius:8px;border:0;background:#16a34a;color:#fff;font-weight:600;">Confirmar</button></div></div></div>
 
-
-
-<div class="modal-backdrop" id="firebaseBackupModal">
-  <div class="modal-box">
-    <h3 style="margin-top:0;">☁️ Configurar Backup Firebase Realtime DB</h3>
-    <div class="field">
-      <label for="fbDatabaseUrl">Database URL</label>
-      <input id="fbDatabaseUrl" type="url" placeholder="https://seu-projeto-default-rtdb.firebaseio.com" />
-    </div>
-    <div class="field">
-      <label for="fbPath">Caminho (Path)</label>
-      <input id="fbPath" type="text" placeholder="almoxarifado_v2/backups/latest" />
-    </div>
-    <div class="field">
-      <label for="fbAuthToken">Auth Secret / Token (opcional)</label>
-      <input id="fbAuthToken" type="password" placeholder="Deixe vazio se regras permitirem" />
-    </div>
-    <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; margin-bottom:14px;">
-      <input id="fbIncludePhotos" type="checkbox" checked />
-      Incluir fotos do IndexedDB no backup
-    </label>
-    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;">
-      <button type="button" class="btn btn-light" onclick="closeFirebaseBackupModal()">Fechar</button>
-      <button type="button" class="btn btn-primary" onclick="saveFirebaseBackupModalConfig()">Salvar Config</button>
-      <button type="button" class="btn btn-success" onclick="triggerFirebaseBackupFromModal()">Enviar Agora</button>
+  <div id="confirmActionModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;align-items:center;justify-content:center;padding:16px;">
+    <div style="background:#fff;color:#111;max-width:420px;width:100%;border-radius:12px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.35);">
+      <h3 id="confirmActionTitle" style="margin:0 0 8px 0;font-size:18px;">Confirmar ação</h3>
+      <p id="confirmActionMessage" style="margin:0 0 16px 0;font-size:14px;line-height:1.45;"></p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button id="confirmActionCancel" type="button" style="padding:10px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#111;">Cancelar</button>
+        <button id="confirmActionOk" type="button" style="padding:10px 14px;border-radius:8px;border:0;background:#16a34a;color:#fff;font-weight:600;">Confirmar</button>
+      </div>
     </div>
   </div>
-</div>
-<script>
-buildFirebaseEndpoint
-FIREBASE_CFG_STORAGE_KEY = 'almox_firebase_backup_cfg_v1';
-function sanitizeFirebaseKeys(value) {
-  if (Array.isArray(value)) return value.map(sanitizeFirebaseKeys);
-  if (value && typeof value === 'object') {
-    const out = {};
-    for (const [key, val] of Object.entries(value)) {
-      const cleanKey = String(key ?? '').trim().replace(/[.$#[\]/]/g, '_');
-      if (!cleanKey) continue;
-      out[cleanKey] = sanitizeFirebaseKeys(val);
-    }
-    return out;
-  }
-  return value;
-}
 
-function getFirebaseBackupConfig() {
-  try {
-    const raw = localStorage.getItem(FIREBASE_CFG_STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : {};
-    return {
-      databaseUrl: String(parsed.databaseUrl || '').trim().replace(/\/+$/, ''),
-      authToken: String(parsed.authToken || '').trim(),
-      path: String(parsed.path || 'almoxarifado_v2/backups/latest').trim().replace(/^\/+|\/+$/g, '') || 'almoxarifado_v2/backups/latest',
-      includePhotos: parsed.includePhotos !== false
+  <div class="modal-backdrop" id="firebaseBackupModal">
+    <div class="modal-box">
+      <h3 style="margin-top:0;">☁️ Configurar Backup Firebase Realtime DB</h3>
+      <div class="field">
+        <label for="fbDatabaseUrl">Database URL</label>
+        <input id="fbDatabaseUrl" type="url" placeholder="https://seu-projeto-default-rtdb.firebaseio.com" />
+      </div>
+      <div class="field">
+        <label for="fbPath">Caminho (Path)</label>
+        <input id="fbPath" type="text" placeholder="almoxarifado/backup" />
+      </div>
+      <div class="field">
+        <label for="fbAuthToken">Database Secret / Auth Token (opcional)</label>
+        <input id="fbAuthToken" type="password" placeholder="Deixe vazio se as regras permitirem" />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px;">
+        <button type="button" class="btn btn-light btn-sm" onclick="closeFirebaseBackupModal()">Fechar</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="saveFirebaseConfigFromModal()">Salvar Config</button>
+        <button type="button" class="btn btn-success btn-sm" onclick="backupToFirebaseRealtimeDb(true)">Enviar Agora</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FB_CONFIG_KEY = 'ALMOXARIFADO_FIREBASE_BACKUP_CONFIG_V1';
+    const DEFAULT_FB_CONFIG = {
+      databaseUrl: 'https://almoxarifado-v2-default-rtdb.firebaseio.com',
+      path: 'almoxarifado/backup',
+      authToken: ''
     };
-  } catch {
-    return { databaseUrl: '', authToken: '', path: 'almoxarifado_v2/backups/latest', includePhotos: true };
-  }
-}
 
-function saveFirebaseBackupConfig(databaseUrl, authToken = '', path = 'almoxarifado_v2/backups/latest', includePhotos = true) {
-  const payload = {
-    databaseUrl: String(databaseUrl || '').trim().replace(/\/+$/, ''),
-    authToken: String(authToken || '').trim(),
-    path: String(path || 'almoxarifado_v2/backups/latest').trim().replace(/^\/+|\/+$/g, '') || 'almoxarifado_v2/backups/latest',
-    includePhotos: Boolean(includePhotos)
-  };
-  localStorage.setItem(FIREBASE_CFG_STORAGE_KEY, JSON.stringify(payload));
-  updateFirebaseStatusLabel();
-  return payload;
-}
-
-function buildFirebaseEndpoint(cfg) {
-  const url = new URL(`${cfg.databaseUrl}/${cfg.path}.json`);
-  if (cfg.authToken) url.searchParams.set('auth', cfg.authToken);
-  return url.toString();
-}
-
-async function exportAllPhotosMapForBackup() {
-  await loadAllPhotosFromIndexedDb();
-  const photos = {};
-  photoMemoryCache.forEach((dataUrl, ref) => {
-    if (ref && typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
-      photos[encodeURIComponent(ref)] = dataUrl;
-    }
-  });
-  return photos;
-}
-
-async function restorePhotosMapFromBackup(photosObj) {
-  if (!photosObj || typeof photosObj !== 'object') return 0;
-  let count = 0;
-    for (const [encodedRef, dataUrl] of Object.entries(photosObj)) {
-    const rawRef = decodeURIComponent(encodedRef);
-    const altRef = rawRef.endsWith('_jpg')
-      ? rawRef.slice(0, -4)
-      : `${rawRef}_jpg`;
-
-    if (rawRef && typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
-      for (const key of new Set([rawRef, altRef])) {
-        if (!key) continue;
-        await savePhotoToIndexedDb(key, dataUrl);
-        if (typeof photoMemoryCache !== 'undefined' && photoMemoryCache?.set) {
-          photoMemoryCache.set(key, dataUrl);
-        }
-      }
-      count++;
-    }
-  }  
-  if (typeof photoMemoryCache !== 'undefined' && photoMemoryCache?.set) {
-    for (const [rawKey, rawVal] of [...photoMemoryCache.entries()]) {
-      if (!rawVal) continue;
-      const baseKey = String(rawKey).replace(/(_jpg|\.(jpe?g|png|webp))$/i, '');
-      const aliases = [rawKey, baseKey, `${baseKey}_jpg`, `${baseKey}.jpg`];
-      for (const alias of aliases) {
-        if (alias && !photoMemoryCache.has(alias)) {
-          photoMemoryCache.set(alias, rawVal);
-        }
+    function getFirebaseBackupConfig() {
+      try {
+        const raw = localStorage.getItem(FB_CONFIG_KEY);
+        if (!raw) return { ...DEFAULT_FB_CONFIG };
+        const parsed = JSON.parse(raw);
+        return {
+          databaseUrl: (parsed.databaseUrl || DEFAULT_FB_CONFIG.databaseUrl).trim().replace(/\/+$/, ''),
+          path: (parsed.path || DEFAULT_FB_CONFIG.path).trim().replace(/^\/+|\/+$/g, ''),
+          authToken: (parsed.authToken || '').trim()
+        };
+      } catch (e) {
+        return { ...DEFAULT_FB_CONFIG };
       }
     }
-  }
 
-  return count;
+    function openFirebaseBackupModal() {
+      const cfg = getFirebaseBackupConfig();
+      document.getElementById('fbDatabaseUrl').value = cfg.databaseUrl;
+      document.getElementById('fbPath').value = cfg.path;
+      document.getElementById('fbAuthToken').value = cfg.authToken;
+      document.getElementById('firebaseBackupModal').classList.add('open');
+    }
 
-}
-async function backupToFirebaseRealtimeDb(includePhotos = null) {
-  const cfg = getFirebaseBackupConfig();
-  if (!cfg.databaseUrl) {
-    showToast('CONFIGURE A URL DO FIREBASE REALTIME DATABASE PRIMEIRO.');
-    openFirebaseBackupModal();
-    return false;
-  }
-  const shouldIncludePhotos = includePhotos === null ? cfg.includePhotos : Boolean(includePhotos);
-  const payload = {
-    version: 'ALMOXARIFADO_V2_FB_1',
-    backedUpAt: new Date().toISOString(),
-    backedUpAtBr: getCurrentDateTimeBr(),
-    state: buildLightweightStateSnapshot(),
-    photos: shouldIncludePhotos ? await exportAllPhotosMapForBackup() : {}
-  };
-  const res = await fetch(buildFirebaseEndpoint(cfg), {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(sanitizeFirebaseKeys(payload) )
-  });
-  if (!res.ok) {
-    const errText = await res.text().catch(() => '');
-    throw new Error(`HTTP ${res.status}: ${errText || 'Falha ao enviar backup'}`);
-  }
-  
-  const okBackup = await pedirConfirmacaoModal({
-    titulo: 'Enviar backup para a nuvem',
-    mensagem: 'Isso vai sobrescrever o backup atual no Firebase Realtime DB com os dados locais. Deseja continuar?',
-    textoOk: 'Enviar backup',
-    corOk: '#16a34a'
-  });
-  if (!okBackup) return false;
+    function closeFirebaseBackupModal() {
+      document.getElementById('firebaseBackupModal').classList.remove('open');
+    }
 
-  systemMeta.lastUpdated = new Date().toLocaleDateString('pt-BR');
-  await saveAll();
-  showToast('BACKUP ENVIADO PARA O FIREBASE COM SUCESSO!');
-  return true;
-}
+    function saveFirebaseConfigFromModal() {
+      const cfg = {
+        databaseUrl: (document.getElementById('fbDatabaseUrl').value || '').trim().replace(/\/+$/, ''),
+        path: (document.getElementById('fbPath').value || 'almoxarifado/backup').trim().replace(/^\/+|\/+$/g, ''),
+        authToken: (document.getElementById('fbAuthToken').value || '').trim()
+      };
+      if (!cfg.databaseUrl) {
+        alert('Informe a Database URL do Firebase.');
+        return;
+      }
+      localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(cfg));
+      closeFirebaseBackupModal();
+      showToast('Configuração do Firebase salva.');
+    }
 
-async function restoreFromFirebaseRealtimeDb() {
-  const cfg = getFirebaseBackupConfig();
-  if (!cfg.databaseUrl) {
-    showToast('CONFIGURE A URL DO FIREBASE REALTIME DATABASE PRIMEIRO.');
-    openFirebaseBackupModal();
-    return false;
-  } 
-  const okRestore = await pedirConfirmacaoModal({
-    titulo: 'Restaurar backup da nuvem',
-    mensagem: 'Isso vai substituir os dados locais atuais pelos dados salvos no Firebase Realtime DB. Deseja continuar?',
-    textoOk: 'Restaurar',
-    corOk: '#d97706'
-  });
-  if (!okRestore) return false;
+    function buildFirebaseBackupUrl(cfg) {
+      const base = `${cfg.databaseUrl}/${cfg.path}.json`;
+      if (!cfg.authToken) return base;
+      return `${base}?auth=${encodeURIComponent(cfg.authToken)}`;
+    }
 
-  const res = await fetch(buildFirebaseEndpoint(cfg), { method: 'GET' });
-  if (!res.ok) {
-    const errText = await res.text().catch(() => '');
-    throw new Error(`HTTP ${res.status}: ${errText || 'Falha ao baixar backup'}`);
-  }
-  const remote = await res.json();
-  if (!remote || !remote.state) {
-    showToast('NENHUM BACKUP ENCONTRADO NO FIREBASE.');
-    return false;
-  }
-  const src = remote.state;
-  orders = Array.isArray(src.orders) ? src.orders : [];
-  catalog = Array.isArray(src.catalog) ? src.catalog : getDefaultCatalog();
-  distributors = Array.isArray(src.distributors) ? src.distributors : getDefaultDistributors();
-  savedLists = Array.isArray(src.savedLists) ? src.savedLists : [];
-  outputRecords = Array.isArray(src.outputRecords) ? src.outputRecords : [];
-  notedOutputRecords = Array.isArray(src.notedOutputRecords) ? src.notedOutputRecords : [];
-  toolLoans = Array.isArray(src.toolLoans) ? src.toolLoans : [];
-  trashBin = Array.isArray(src.trashBin) ? src.trashBin : [];
-  systemMeta = src.systemMeta || getDefaultSystemMeta();
-  const restoredPhotos = await restorePhotosMapFromBackup(remote.photos);
-  await saveMainStateToIndexedDb(buildLightweightStateSnapshot());
-  await saveAll();
-  showToast(`BACKUP RESTAURADO (${restoredPhotos} FOTO(S))!`);
-  return true;
-}
+    async function collectAllPhotosFromIdbForBackup() {
+      const photosObj = {};
+      if (typeof photoMemoryCache !== 'undefined' && photoMemoryCache instanceof Map) {
+        photoMemoryCache.forEach((value, key) => {
+          if (key && typeof value === 'string' && value.startsWith('data:image/')) {
+            photosObj[key] = value;
+          }
+        });
+      }
+      try {
+        if (typeof openPhotosDb === 'function' && typeof IDB_PHOTOS_STORE !== 'undefined') {
+          const db = await openPhotosDb();
+          if (db) {
+            await new Promise((resolve) => {
+              const tx = db.transaction(IDB_PHOTOS_STORE, 'readonly');
+              const req = tx.objectStore(IDB_PHOTOS_STORE).getAll();
+              req.onsuccess = (e) => {
+                (e.target.result || []).forEach((row) => {
+                  if (row && row.ref && row.dataUrl) {
+                    photosObj[String(row.ref).trim()] = String(row.dataUrl).trim();
+                  }
+                });
+                resolve();
+              };
+              req.onerror = () => resolve();
+            });
+          }
+        }
+      } catch (e) {}
+      return photosObj;
+    }
 
-function openFirebaseBackupModal() {
-  const cfg = getFirebaseBackupConfig();
-  document.getElementById('fbDatabaseUrl').value = cfg.databaseUrl;
-  document.getElementById('fbPath').value = cfg.path;
-  document.getElementById('fbAuthToken').value = cfg.authToken;
-  document.getElementById('fbIncludePhotos').checked = cfg.includePhotos;
-  document.getElementById('firebaseBackupModal').classList.add('open');
-}
+    async function restorePhotosIntoIdbFromBackup(photosObj) {
+      if (!photosObj || typeof photosObj !== 'object') return 0;
+      const entries = Object.entries(photosObj);
+      let count = 0;
+      for (const [ref, dataUrl] of entries) {
+        if (!ref || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) continue;
+        if (typeof registerPhotoInMemory === 'function') {
+          registerPhotoInMemory(ref, dataUrl);
+        }
+        if (typeof savePhotoToIndexedDb === 'function') {
+          await savePhotoToIndexedDb(ref, dataUrl);
+        }
+        count++;
+      }
+      return count;
+    }
 
-function closeFirebaseBackupModal() {
-  document.getElementById('firebaseBackupModal').classList.remove('open');
-}
+    async function buildFullBackupPayload() {
+      const state = typeof buildLightweightStateSnapshot === 'function'
+        ? buildLightweightStateSnapshot()
+        : {
+            orders: window.orders || [],
+            catalog: window.catalog || [],
+            distributors: window.distributors || [],
+            savedLists: window.savedLists || [],
+            outputRecords: window.outputRecords || [],
+            notedOutputRecords: window.notedOutputRecords || [],
+            toolLoans: window.toolLoans || [],
+            trashBin: window.trashBin || [],
+            systemMeta: window.systemMeta || {}
+          };
 
-function saveFirebaseBackupModalConfig() {
-  const url = document.getElementById('fbDatabaseUrl').value;
-  const path = document.getElementById('fbPath').value;
-  const token = document.getElementById('fbAuthToken').value;
-  const includePhotos = document.getElementById('fbIncludePhotos').checked;
-  if (!url.trim()) {
-    showToast('INFORME A DATABASE URL DO FIREBASE.');
-    return;
-  }
-  saveFirebaseBackupConfig(url, token, path, includePhotos);
-  showToast('CONFIGURAÇÃO DO FIREBASE SALVA!');
-}
+      const photos = await collectAllPhotosFromIdbForBackup();
+      return {
+        app: 'ALMOXARIFADO_V2',
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        state,
+        photos
+      };
+    }
 
-async function triggerFirebaseBackupFromModal() {
-  saveFirebaseBackupModalConfig();
-  try {
-    await backupToFirebaseRealtimeDb();
-    closeFirebaseBackupModal();
-  } catch (err) {
-    showToast(`ERRO: ${err.message}`);
-  }
-}
+    async function backupToFirebaseRealtimeDb(showFeedback = true) {
+      const cfg = getFirebaseBackupConfig();
+      if (!cfg.databaseUrl) {
+        openFirebaseBackupModal();
+        return false;
+      }
 
-function updateFirebaseStatusLabel() {
-  const el = document.getElementById('firebaseBackupStatus');
-  if (!el) return;
-  const cfg = getFirebaseBackupConfig();
-  el.textContent = cfg.databaseUrl
-    ? `Estado: Configurado (${cfg.path}) • Fotos: ${cfg.includePhotos ? 'Sim' : 'Não'}`
-    : 'Estado: Não configurado';
-}
-</script>
+      if (navigator.onLine === false) {
+        if (typeof adicionarNaFilaOffline === 'function') {
+          adicionarNaFilaOffline('FIREBASE_BACKUP', { path: cfg.path });
+        }
+        if (showFeedback) showToast('Sem internet: backup adicionado à fila offline.');
+        return false;
+      }
+
+      try {
+        if (showFeedback) showToast('Enviando backup para o Firebase...');
+        const payload = await buildFullBackupPayload();
+        const url = buildFirebaseBackupUrl(cfg);
+        const resp = await fetch(url, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+
+        if (typeof limparFilaOffline === 'function') {
+          limparFilaOffline();
+        }
+        if (showFeedback) showToast('Backup enviado com sucesso para o Firebase!');
+        return true;
+      } catch (err) {
+        if (typeof adicionarNaFilaOffline === 'function') {
+          adicionarNaFilaOffline('FIREBASE_BACKUP', { path: cfg.path, error: String(err.message || err) });
+        }
+        if (showFeedback) showToast(`Falha no backup Firebase: ${err.message || err}`);
+        return false;
+      }
+    }
+
+    async function restoreFromFirebaseRealtimeDb() {
+      const cfg = getFirebaseBackupConfig();
+      if (!cfg.databaseUrl) {
+        openFirebaseBackupModal();
+        return false;
+      }
+
+      const confirmou = await pedirConfirmacaoModal({
+        titulo: 'Restaurar backup do Firebase',
+        mensagem: 'Isso substituirá os dados atuais deste dispositivo pelos dados salvos no Firebase Realtime DB. Deseja continuar?',
+        textoOk: 'Restaurar',
+        corOk: '#2563eb'
+      });
+      if (!confirmou) return false;
+
+      try {
+        showToast('Baixando backup do Firebase...');
+        const url = buildFirebaseBackupUrl(cfg);
+        const resp = await fetch(url, { method: 'GET' });
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+
+        const data = await resp.json();
+        if (!data || typeof data !== 'object') {
+          showToast('Nenhum backup encontrado no Firebase.');
+          return false;
+        }
+
+        const state = data.state || data;
+        orders = Array.isArray(state.orders) ? state.orders : [];
+        catalog = Array.isArray(state.catalog) ? state.catalog : [];
+        distributors = Array.isArray(state.distributors) ? state.distributors : [];
+        savedLists = Array.isArray(state.savedLists) ? state.savedLists : [];
+        outputRecords = Array.isArray(state.outputRecords) ? state.outputRecords : [];
+        notedOutputRecords = Array.isArray(state.notedOutputRecords) ? state.notedOutputRecords : [];
+        toolLoans = Array.isArray(state.toolLoans) ? state.toolLoans : [];
+        trashBin = Array.isArray(state.trashBin) ? state.trashBin : [];
+        if (state.systemMeta && typeof state.systemMeta === 'object') {
+          systemMeta = state.systemMeta;
+        }
+
+        await restorePhotosIntoIdbFromBackup(data.photos);
+        if (typeof saveAll === 'function') {
+          await saveAll();
+        } else if (typeof render === 'function') {
+          render();
+        }
+
+        showToast('Backup restaurado com sucesso!');
+        return true;
+      } catch (err) {
+        showToast(`Falha ao restaurar: ${err.message || err}`);
+        return false;
+      }
+    }
+  </script>
+</body>
+</html>
