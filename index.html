@@ -1735,7 +1735,8 @@
       <input type="hidden" id="editOutputId" />
       <div class="modal-field">
         <label>Quem Retirou (Nome) *</label>
-        <input type="text" id="outPerson" list="employeesDatalist" placeholder="Ex: João Silva" onfocus="hideStockMaterialSuggestions()" required />
+        <input type="text" id="outPerson" placeholder="Ex: João Silva" onfocus="hideStockMaterialSuggestions()" autocomplete="off" required />
+
       </div>
 
       <div class="output-add-box" id="outputSingleModeBox">
@@ -1792,7 +1793,7 @@
       </div>
       <div class="modal-field">
         <label>Quem Pegou (Funcionário) *</label>
-        <input type="text" id="toolPerson" list="employeesDatalist" placeholder="Ex: Carlos Alberto" required />
+        <input type="text" id="toolPerson" placeholder="Ex: Carlos Alberto" required />
       </div>
       <div class="modal-field">
         <label>Quadra e Lote / Observação</label>
@@ -3437,11 +3438,7 @@
         }
       });
       const empDatalist = document.getElementById('employeesDatalist');
-      if (empDatalist) {
-        empDatalist.innerHTML = Array.from(employeesMap.values())
-          .sort((a, b) => a.localeCompare(b, 'pt-BR'))
-          .map(name => `<option value="${escapeHtml(name)}"></option>`).join('');
-      }
+     
 
       const allDistNames = Array.from(new Set([...distributors.map(d => d.name), ...catalog.map(c => c.distributor), ...orders.map(o => o.distributor)])).filter(Boolean);
       document.getElementById('distributorDatalist').innerHTML = allDistNames
@@ -5682,7 +5679,7 @@
   <script>
     const FB_CONFIG_KEY = 'ALMOXARIFADO_FIREBASE_BACKUP_CONFIG_V1';
     const DEFAULT_FB_CONFIG = {
-      databaseUrl: 'https://almoxarifado-v2-default-rtdb.firebaseio.com',
+     databaseUrl: 'https://almoxarifado-df903-default-rtdb.firebaseio.com',
       path: 'almoxarifado/backup',
       authToken: ''
     };
